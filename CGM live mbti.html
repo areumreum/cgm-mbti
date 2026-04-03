@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>당뇨쌤 진료 스타일 MBTI</title>
+    <style>
+        :root { --primary: #2563eb; --bg: #f8fafc; }
+        body { font-family: 'Pretendard', sans-serif; background: var(--bg); padding: 20px; max-width: 500px; margin: auto; color: #334155; }
+        .container { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: #1e293b; margin-bottom: 30px; }
+        .job-select { margin-bottom: 25px; text-align: center; }
+        select { padding: 8px 15px; border-radius: 8px; border: 1px solid #cbd5e1; width: 100%; max-width: 200px; }
+        .question { background: #f1f5f9; padding: 15px; border-radius: 12px; margin-bottom: 15px; }
+        .question p { margin-top: 0; font-weight: bold; font-size: 1.1rem; }
+        .btn-group { display: flex; gap: 10px; }
+        button {
+            flex: 1; padding: 12px; border-radius: 8px; border: 1px solid #cbd5e1;
+            background: white; cursor: pointer; transition: 0.2s; font-size: 0.9rem;
+        }
+        button.active { background: var(--primary); color: white; border-color: var(--primary); }
+        .result-btn {
+            width: 100%; padding: 15px; background: #0f172a; color: white;
+            border: none; border-radius: 12px; font-size: 1.1rem; font-weight: bold;
+            margin-top: 20px; cursor: pointer;
+        }
+        #result { margin-top: 30px; display: none; }
+        .card { border: 2px solid #e2e8f0; padding: 25px; border-radius: 20px; background: white; }
+        .type-title { font-size: 24px; font-weight: 800; color: var(--primary); margin-bottom: 15px; text-align: center; }
+        .info-box { text-align: left; font-size: 0.95rem; line-height: 1.6; }
+        .info-box b { color: #1e293b; display: block; margin-top: 10px; }
+        .cta {
+            display: block; background: var(--primary); color: white; text-align: center;
+            padding: 15px; border-radius: 10px; text-decoration: none; margin-top: 20px; font-weight: bold;
+        }
+        img { width: 100%; border-radius: 10px; margin: 15px 0; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🩺 당뇨쌤 진료 스타일 테스트</h2>
+
+    <div class="job-select">
+        <label>나의 직군: </label>
+        <select id="job">
+            <option value="의사">의사</option>
+            <option value="간호사">간호사</option>
+            <option value="영양사/기타">영양사/기타</option>
+        </select>
+    </div>
+
+    <div id="questions">
+        <div class="question" id="q1">
+            <p>Q1. 혈당 변동이 심한 환자를 보면?</p>
+            <div class="btn-group">
+                <button onclick="select('T', 1, this)">처방 수치 조정</button>
+                <button onclick="select('F', 1, this)">생활습관 경청</button>
+            </div>
+        </div>
+        <div class="question" id="q2">
+            <p>Q2. 선호하는 데이터 분석 방식은?</p>
+            <div class="btn-group">
+                <button onclick="select('S', 2, this)">현재의 정확한 수치</button>
+                <button onclick="select('N', 2, this)">전반적인 패턴과 흐름</button>
+            </div>
+        </div>
+        <div class="question" id="q3">
+            <p>Q3. 환자에게 피드백을 줄 때?</p>
+            <div class="btn-group">
+                <button onclick="select('F', 3, this)">따뜻한 격려와 공감</button>
+                <button onclick="select('T', 3, this)">객관적 결과 중심 설명</button>
+            </div>
+        </div>
+        <div class="question" id="q4">
+            <p>Q4. 데이터가 부족한 상황이라면?</p>
+            <div class="btn-group">
+                <button onclick="select('N', 4, this)">추가 검사/기기 권유</button>
+                <button onclick="select('S', 4, this)">있는 정보로 즉시 판단</button>
+            </div>
+        </div>
+    </div>
+
+    <button class="result-btn" onclick="showResult()">내 진료 스타일 확인하기</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+let choices = { q1:null, q2:null, q3:null, q4:null };
+
+function select(type, qNum, btn) {
+    choices['q'+qNum] = type;
+    const buttons = btn.parentElement.querySelectorAll('button');
+    buttons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+}
+
+const resultData = {
+    "TS": {
+        title: "전략형 컨트롤러",
+        desc: "수치와 효율로 승부하는 당뇨계의 정밀 AI",
+        style: "정확한 TIR 수치에 기반해 논리적으로 약물 용량을 타격하듯 조정합니다.",
+        need: "변수 통제를 위해 환자의 기억보다 '빈틈없는 증거'가 필수입니다.",
+        live: "Libre의 5분 단위 데이터와 CGM Live 대시보드가 만나면 환자가 오기 전 이미 승리 공식이 설계됩니다."
+    },
+    "TN": {
+        title: "데이터 예측러",
+        desc: "흐름 속에서 미래를 읽는 당뇨계의 예언자",
+        style: "단순 수치를 넘어 새벽 현상 등 복잡한 혈당 패턴을 직관적으로 해석합니다.",
+        need: "데이터 사이의 연결고리를 찾아 잠재적 합병증 위험을 미리 방어하고자 합니다.",
+        live: "방대한 Libre 데이터를 CGM Live가 패턴화해 주어 거시적인 미래 가이드 제공이 가능해집니다."
+    },
+    "FS": {
+        title: "공감형 케어러",
+        desc: "마음까지 치료하는 당뇨계의 따뜻한 멘토",
+        style: "수치 뒤에 숨겨진 환자의 고충을 먼저 살피며 심리적 지지로 변화를 이끕니다.",
+        need: "혈당 곡선을 보며 환자가 느꼈을 좌절감을 함께 나누는 소통 도구가 필요합니다.",
+        live: "CGM Live의 실시간 공유로 환자가 혼자가 아니라는 안도감을 주며 정서적 유대감을 강화합니다."
+    },
+    "FN": {
+        title: "직관형 코치",
+        desc: "환자의 잠재력을 끌어올리는 라이프 코치",
+        style: "질문을 통해 환자가 스스로 관리 동기를 찾고 성취감을 느끼게 유도합니다.",
+        need: "자신의 행동이 혈당 모양을 바꾸는 과정을 '직관적'으로 보여줘야 하기 때문입니다.",
+        live: "리브레로 변화를 체감하고 CGM Live로 즉각 칭찬해 주는 역동적인 코칭 환경을 만듭니다."
+    }
+};
+
+function showResult() {
+    if(Object.values(choices).includes(null)) {
+        alert("모든 질문에 답해주세요!");
+        return;
+    }
+
+    let TF = (choices.q1 === choices.q3) ? choices.q1 : (choices.q1 === 'T' ? 'T' : 'F'); 
+    // 단순화된 로직: Q1, Q3 종합
+    let scores = {T:0, F:0, S:0, N:0};
+    Object.values(choices).forEach(v => scores[v]++);
+    
+    let typeKey = (scores.T >= scores.F ? "T" : "F") + (scores.S >= scores.N ? "S" : "N");
+    let res = resultData[typeKey];
+    let job = document.getElementById("job").value;
+
+    document.getElementById("result").innerHTML = `
+        <div class="card">
+            <div style="font-size:14px; color:#64748b;">${job}님을 위한 분석 결과</div>
+            <div class="type-title">${res.title}</div>
+            <div class="info-box">
+                <p><b>✨ 한 줄 정의:</b> ${res.desc}</p>
+                <p><b>🩺 진료 스타일:</b> ${res.style}</p>
+                <p><b>📊 CGM 데이터가 필요한 이유:</b> ${res.need}</p>
+                <p><b>🚀 CGM Live + Libre 시너지:</b> ${res.live}</p>
+            </div>
+            <a href="#" class="cta">👉 CGM Live 실제 화면 보기</a>
+        </div>
+    `;
+    document.getElementById("result").style.display = "block";
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
